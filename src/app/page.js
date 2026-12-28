@@ -1,69 +1,116 @@
-import Image from "next/image";
+import { PROFILE, PROJECTS } from "@/data/portfolio";
+import RateLimiterDemo from "@/components/sandboxes/RateLimiterDemo";
+import AskCodebaseDrawer from "@/components/AskCodebaseDrawer";
+import HealthBadge from "@/components/HealthBadge";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="mx-auto max-w-5xl px-6 py-12">
+        {/* Hero / Profile Section */}
+        <header className="flex flex-col gap-4 border-b border-zinc-200 pb-8 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              {/* <span className="h-2 w-2 rounded-full bg-emerald-500" /> */}
+              <HealthBadge />
+            </span>
+            <span className="text-xs text-zinc-500">
+              Next.js App Router · Node.js
+            </span>
+          </div>
+
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              {PROFILE.name}
+            </h1>
+            <p className="mt-1 text-lg font-medium text-zinc-600 dark:text-zinc-400">
+              {PROFILE.role}
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {PROFILE.summary}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-2">
+            {PROFILE.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </header>
+
+        {/* Projects / Case Studies */}
+        <section className="mt-10 space-y-8">
+          <h2 className="text-xl font-semibold">Case Studies & Live Sandbox</h2>
+
+          <div className="grid gap-6">
+            {PROJECTS.map((project) => (
+              <article
+                key={project.slug}
+                className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h3 className="text-lg font-semibold">{project.title}</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
+                  <div>
+                    <p className="font-medium text-zinc-500">Problem</p>
+                    <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+                      {project.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-medium text-zinc-500">
+                      Constraint / Trade-off
+                    </p>
+                    <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+                      {project.constraint}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-medium text-zinc-500">Outcome</p>
+                    <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+                      {project.outcome}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Live Sandbox for Rate Limiter */}
+                {project.hasSandbox && (
+                  <div className="mt-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+                    <RateLimiterDemo tradeOffNote={project.whatToImproveNext} />
+                  </div>
+                )}
+
+                {!project.hasSandbox && (
+                  <p className="mt-4 border-t border-zinc-200 pt-3 text-xs text-zinc-500 dark:border-zinc-800">
+                    <strong>Next improvement:</strong>{" "}
+                    {project.whatToImproveNext}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Floating AI Drawer */}
+      <AskCodebaseDrawer />
+    </main>
   );
 }
