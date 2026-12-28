@@ -14,7 +14,7 @@ An interactive engineering portfolio built with **Next.js (App Router, JavaScrip
 - **Portfolio Shell & AI Drawer (`src/app/page.js`, `src/components/AskCodebaseDrawer.js`):** Responsive layout combining profile info, case studies, sandbox controls, and an interactive drawer.
 
 ## Folder Structure
-
+```
 my-portfolio/
 ├── docs/
 │   └── adr-001.md
@@ -38,7 +38,7 @@ my-portfolio/
 │       └── tokenBucket.js
 └── package.json
 
----
+```
 
 ## Local Setup and Verification
 
