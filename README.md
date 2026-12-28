@@ -15,7 +15,6 @@ An interactive engineering portfolio built with **Next.js (App Router, JavaScrip
 
 ## Folder Structure
 
-```text
 my-portfolio/
 ├── docs/
 │   └── adr-001.md
