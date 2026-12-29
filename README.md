@@ -2,7 +2,6 @@
 
 An interactive engineering portfolio built with **Next.js (App Router, JavaScript)**, combining a **Single Source of Truth** project catalog, a **Live Sandbox Canvas**, a **health check endpoint**, and a **guarded "Ask My Codebase" AI drawer**—without requiring a database for the MVP.
 
-> Deployment Note: sandbox-portfolio-chi.vercel.app
 
 ## Architecture & Key Components
 
